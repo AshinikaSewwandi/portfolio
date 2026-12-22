@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ashinika Sewwandi · Portfolio</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+   
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0b0e17;
+      --surface: #151b2b;
+      --card: #1e2639;
+      --primary: #64ffda;
+      --secondary: #7c9dff;
+      --text: #e6edf5;
+      --text-muted: #a0b3d9;
+      --border: #2e3a4e;
+      --shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.5);
+      --radius: 1rem;
+      --transition: all 0.25s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-weight: 400;
+      overflow-x: hidden;
+      padding: 0 1rem;
+    }
+
+   
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 40%, rgba(100, 255, 218, 0.02) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 70%, rgba(124, 157, 255, 0.02) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+   
+    h1, h2, h3, h4 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      display: inline-block;
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 4px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 0.5rem;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 0 5rem;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 10vw, 5rem);
+      font-weight: 700;
+      background: linear-gradient(to right, var(--primary), var(--secondary), #b388ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero .tagline {
+      display: inline-block;
+      background: rgba(100, 255, 218, 0.1);
+      border: 1px solid rgba(100, 255, 218, 0.3);
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #4ad9c0);
+      color: #0b0e17;
+      box-shadow: 0 8px 20px -6px rgba(100, 255, 218, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 30px -8px rgba(100, 255, 218, 0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: rgba(100, 255, 218, 0.1);
+      transform: translateY(-3px);
+    }
+
+    
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+    }
+
+    .edu-item {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--primary);
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+
+    .edu-item:hover {
+      transform: translateX(6px);
+      border-left-color: var(--secondary);
+    }
+
+    .edu-item h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-item .meta {
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.8rem 1rem;
+      text-align: center;
+      transition: var(--transition);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary);
+      background: #1a2335;
+    }
+
+    .skill-card i {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+    }
+
+    .skill-card span {
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--text);
+      display: block;
+    }
+
+    
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+    }
+
+    .project-img {
+      height: 160px;
+      background: linear-gradient(145deg, #1a2335, #111826);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-info {
+      padding: 1.5rem;
+      flex: 1;
+    }
+
+    .project-info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-info p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .project-tags span {
+      background: rgba(100, 255, 218, 0.08);
+      color: var(--primary);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      border: 1px solid rgba(100, 255, 218, 0.2);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      font-size: 0.95rem;
+    }
+
+    .project-link i {
+      font-size: 0.8rem;
+      transition: transform 0.2s;
+    }
+
+    .project-link:hover i {
+      transform: translateX(4px);
+    }
+
+   
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2.5rem;
+      background: var(--surface);
+      padding: 2.5rem;
+      border-radius: calc(var(--radius) * 1.5);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+    }
+
+    .contact-detail i {
+      width: 2rem;
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1.2rem;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      transition: var(--transition);
+      outline: none;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(100, 255, 218, 0.15);
+    }
+
+    .form-group .error-message {
+      color: #ff6b6b;
+      font-size: 0.8rem;
+      margin-top: 0.2rem;
+      display: none;
+    }
+
+    .form-group.error input,
+    .form-group.error textarea {
+      border-color: #ff6b6b;
+    }
+
+    .form-group.error .error-message {
+      display: block;
+    }
+
+    .btn-submit {
+      align-self: flex-start;
+      padding: 0.9rem 2.5rem;
+      background: linear-gradient(135deg, var(--primary), #4ad9c0);
+      color: #0b0e17;
+      font-weight: 600;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px -8px rgba(100, 255, 218, 0.5);
+    }
+
+    .form-feedback {
+      color: var(--primary);
+      font-size: 0.9rem;
+      margin-top: 0.8rem;
+      display: none;
+    }
+
+    
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    
+    @media (max-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .contact-container {
+        grid-template-columns: 1fr;
+        padding: 2rem;
+      }
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 0 0.8rem;
+      }
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+      }
+      .nav-links {
+        gap: 1.5rem;
+        flex-wrap: wrap;
+      }
+      section {
+        padding: 3.5rem 0;
+      }
+      .hero {
+        min-height: 75vh;
+        padding: 1rem 0 3rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+      .contact-container {
+        padding: 1.5rem;
+      }
+      .btn-group {
+        flex-direction: column;
+        align-items: center;
+      }
+      .btn {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+      }
+      .contact-detail {
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .skills-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .project-info {
+        padding: 1.2rem;
+      }
+      .edu-item {
+        padding: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <header class="container">
+    <nav class="navbar">
+      <div class="logo">&lt;AS/&gt;</div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="tagline"><i class="fas fa-code"></i> full‑stack developer</div>
+      <h1>Ashinika Sewwandi</h1>
+      <p>Crafting clean, performant, and delightful digital experiences. Turning ideas into code with a touch of creativity.</p>
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary"><i class="fas fa-arrow-down"></i> View Work</a>
+        <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Contact</a>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="about" class="container">
+    <h2 class="section-title">About &amp; Education</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I am an enthusiastic and motivated Higher National Diploma in Information Technology (HNDIT) undergraduate with a strong passion for web development and modern technologies. I am interested in building creative, responsive, and user-friendly web applications.
+
+</p>
+        <p>I have a keen interest in both frontend and backend development, and I enjoy learning new technologies, solving problems, and improving my programming skills. Through my academic journey and Full Stack Developer internship experience, I aim to develop my technical knowledge and become a skilled Full Stack Developer.</p>
+       
+      </div>
+      <div class="education-list">
+        <div class="edu-item">
+          <h3>Higher National Diploma in Information Technology (HNDIT)</h3>
+          <h3>Currently Undergraduate Student</h3>
+          <div class="meta">Advanced Technological Institute</div>
+          <p>Studying software development, programming, database management, and web technologies.</p>
+          <p>Developing practical knowledge in designing and developing web applications.</p>
+          <p>Improving problem-solving, teamwork, and technical skills.</p>
+        </div>
+        <div class="edu-item">
+          <h3>Internship Experience</h3>
+          <div class="meta">Full Stack Developer Intern</div>
+          <p>Gained practical experience in frontend and backend development.</p>
+          <p>Worked with web technologies to develop responsive and user-friendly applications.</p>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="skills" class="container">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card"><i class="fab fa-html5"></i><span>HTML5</span></div>
+      <div class="skill-card"><i class="fab fa-css3-alt"></i><span>CSS3</span></div>
+      <div class="skill-card"><i class="fab fa-js"></i><span>JavaScript</span></div>
+      <div class="skill-card"><i class="fab fa-php"></i><span>PHP</span></div>
+      <div class="skill-card"><i class="fas fa-database"></i><span>MYSQL</span></div>
+      
+    </div>
+  </section>
+
+  
+  <section id="projects" class="container">
+    <h2 class="section-title">Projects Showcase</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-img"><i class="fas fa-robot"></i></div>
+        <div class="project-info">
+          <h3>Virtual AI Assistant</h3>
+          <p>An intelligent virtual AI assistant designed to simplify tasks, provide instant support, and enhance productivity through smart automation.</p>
+          <div class="project-tags"><span>HTML5</span><span>JavaScript</span><span>php</span><span>CSS</span></div>
+          <a href="#" class="project-link">Live demo <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img"><i class="fas fa-tasks"></i></div>
+        <div class="project-info">
+          <h3>School Management System</h3>
+          <p>A user-friendly School Management System designed to streamline student records, attendance, teacher management, and academic administration efficiently.</p>
+          <div class="project-tags"><span>HTML5</span><span>CSS </span><span>php</span><span>JS</span></div>
+          <a href="#" class="project-link">Live demo <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+     
+    </div>
+  </section>
+
+  
+  <section id="contact" class="container">
+    <h2 class="section-title">Let's Connect</h2>
+    <div class="contact-container">
+      <div class="contact-info">
+        <h3>Say hello 👋</h3>
+        <p>I'm always open to new opportunities, collaborations, or just a chat about tech and design.</p>
+        <div class="contact-detail"><i class="fas fa-envelope"></i> ddashinikasewwandi@gmail.com</div>
+        <div class="contact-detail"><i class="fas fa-map-marker-alt"></i> Remote · Worldwide</div>
+        <div class="contact-detail"><i class="fab fa-github"></i> github.com/Ashinika Sewwandi</div>
+       
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-group" id="nameGroup">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" placeholder="" />
+          <div class="error-message" id="nameError">Please enter your name.</div>
+        </div>
+        <div class="form-group" id="emailGroup">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="" />
+          <div class="error-message" id="emailError">Please enter a valid email.</div>
+        </div>
+        <div class="form-group" id="messageGroup">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Tell me about your project..."></textarea>
+          <div class="error-message" id="messageError">Message cannot be empty.</div>
+        </div>
+        <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Send message</button>
+        <div class="form-feedback" id="formFeedback">✅ Message sent! (demo only)</div>
+      </form>
+    </div>
+  </section>
+
+  
+  <footer class="container">
+    
+  </footer>
+
+  
+  <script>
+    (function() {
+      const form = document.getElementById('contactForm');
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const messageInput = document.getElementById('message');
+      const nameGroup = document.getElementById('nameGroup');
+      const emailGroup = document.getElementById('emailGroup');
+      const messageGroup = document.getElementById('messageGroup');
+      const nameError = document.getElementById('nameError');
+      const emailError = document.getElementById('emailError');
+      const messageError = document.getElementById('messageError');
+      const feedback = document.getElementById('formFeedback');
+
+     
+      function setError(group, errorEl, message) {
+        group.classList.add('error');
+        if (errorEl) errorEl.textContent = message;
+      }
+
+      function clearError(group, errorEl, defaultMsg) {
+        group.classList.remove('error');
+        if (errorEl) errorEl.textContent = defaultMsg;
+      }
+
+      
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        
+        feedback.style.display = 'none';
+        let isValid = true;
+
+        
+        const nameValue = nameInput.value.trim();
+        if (nameValue === '') {
+          setError(nameGroup, nameError, 'Please enter your name.');
+          isValid = false;
+        } else if (nameValue.length < 2) {
+          setError(nameGroup, nameError, 'Name must be at least 2 characters.');
+          isValid = false;
+        } else {
+          clearError(nameGroup, nameError, 'Please enter your name.');
+        }
+
+        
+        const emailValue = emailInput.value.trim();
+        if (emailValue === '') {
+          setError(emailGroup, emailError, 'Please enter your email.');
+          isValid = false;
+        } else if (!isValidEmail(emailValue)) {
+          setError(emailGroup, emailError, 'Please enter a valid email address.');
+          isValid = false;
+        } else {
+          clearError(emailGroup, emailError, 'Please enter a valid email.');
+        }
+
+        
+        const messageValue = messageInput.value.trim();
+        if (messageValue === '') {
+          setError(messageGroup, messageError, 'Message cannot be empty.');
+          isValid = false;
+        } else if (messageValue.length < 10) {
+          setError(messageGroup, messageError, 'Message must be at least 10 characters.');
+          isValid = false;
+        } else {
+          clearError(messageGroup, messageError, 'Message cannot be empty.');
+        }
+
+        
+        if (isValid) {
+          feedback.style.display = 'block';
+          
+          setTimeout(() => {
+            form.reset();
+            feedback.style.display = 'none';
+            
+            clearError(nameGroup, nameError, 'Please enter your name.');
+            clearError(emailGroup, emailError, 'Please enter a valid email.');
+            clearError(messageGroup, messageError, 'Message cannot be empty.');
+          }, 2500);
+        }
+      });
+
+      
+      nameInput.addEventListener('input', function() {
+        if (nameInput.value.trim() !== '') {
+          clearError(nameGroup, nameError, 'Please enter your name.');
+        }
+      });
+
+      emailInput.addEventListener('input', function() {
+        if (emailInput.value.trim() !== '') {
+          
+          if (isValidEmail(emailInput.value.trim()) || emailInput.value.trim() === '') {
+            clearError(emailGroup, emailError, 'Please enter a valid email.');
+          }
+        }
+      });
+
+      messageInput.addEventListener('input', function() {
+        if (messageInput.value.trim() !== '') {
+          clearError(messageGroup, messageError, 'Message cannot be empty.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
