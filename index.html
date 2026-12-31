@@ -678,6 +678,21 @@
     display: flex;
   }
 }
+      .profile-avatar-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-avatar {
+  width: 220px;
+  height: 220px;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  border: 3px solid rgba(147, 197, 253, 0.55);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
   </style>
 </head>
 <body>
@@ -722,6 +737,16 @@
         <p>I have a keen interest in both frontend and backend development, and I enjoy learning new technologies, solving problems, and improving my programming skills. Through my academic journey and Full Stack Developer internship experience, I aim to develop my technical knowledge and become a skilled Full Stack Developer.</p>
        
       </div>
+      <div class="profile-avatar-wrap">
+          <img
+            src="PROFILE.jpeg"
+            alt="Ashinika Sewwandi"
+            class="profile-avatar"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      
       <div class="education-list">
         <div class="edu-item">
           <h3>Higher National Diploma in Information Technology (HNDIT)</h3>
