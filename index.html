@@ -12,6 +12,10 @@
   href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
   rel="stylesheet"
 />
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+/>
   <style>
    
     * {
@@ -820,6 +824,61 @@ h1, h2, h3, .logo {
     transition: none;
   }
 }
+      .skills-categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.skill-category {
+  background: var(--card, rgba(15, 23, 42, 0.72));
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: var(--radius, 14px);
+  padding: 1.35rem;
+}
+
+.skill-category h3 {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.95rem;
+  color: var(--primary, #38bdf8);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.skills-categories .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.85rem;
+}
+
+.skills-categories .skill-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 0.75rem;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.skills-categories .skill-card i {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.skills-categories .skill-card span {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .skills-categories {
+    grid-template-columns: 1fr;
+  }
+}
   </style>
 </head>
 <body>
@@ -904,11 +963,79 @@ h1, h2, h3, .logo {
   <section id="skills" class="container">
     <h2 class="section-title">Technical Skills</h2>
     <div class="skills-grid">
-      <div class="skill-card"><i class="fab fa-html5"></i><span>HTML5</span></div>
-      <div class="skill-card"><i class="fab fa-css3-alt"></i><span>CSS3</span></div>
-      <div class="skill-card"><i class="fab fa-js"></i><span>JavaScript</span></div>
-      <div class="skill-card"><i class="fab fa-php"></i><span>PHP</span></div>
-      <div class="skill-card"><i class="fas fa-database"></i><span>MYSQL</span></div>
+      <div class="skills-categories">
+    <div class="skill-category">
+      <h3>Frontend</h3>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <i class="devicon-html5-plain colored" aria-hidden="true"></i>
+          <span>HTML5</span>
+        </div>
+        <div class="skill-card">
+          <i class="devicon-css3-plain colored" aria-hidden="true"></i>
+          <span>CSS3</span>
+        </div>
+        <div class="skill-card">
+          <i class="devicon-javascript-plain colored" aria-hidden="true"></i>
+          <span>JavaScript</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <h3>Backend</h3>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <i class="devicon-php-plain colored" aria-hidden="true"></i>
+          <span>PHP</span>
+        </div>
+        <div class="skill-card">
+          <i class="devicon-java-plain colored" aria-hidden="true"></i>
+          <span>Java</span>
+        </div>
+        <div class="skill-card">
+          <i class="devicon-python-plain colored" aria-hidden="true"></i>
+          <span>Python</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <h3>Database</h3>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <i class="devicon-mysql-plain colored" aria-hidden="true"></i>
+          <span>MySQL</span>
+        </div>
+        <div class="skill-card">
+          <i class="devicon-postgresql-plain colored" aria-hidden="true"></i>
+          <span>PostgreSQL</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <h3>Tools &amp; QA</h3>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <i class="devicon-git-plain colored" aria-hidden="true"></i>
+          <span>Git</span>
+        </div>
+        <div class="skill-card">
+          <i class="devicon-github-original" aria-hidden="true"></i>
+          <span>GitHub</span>
+        </div>
+        <div class="skill-card">
+          <i class="devicon-vscode-plain colored" aria-hidden="true"></i>
+          <span>VS Code</span>
+        </div>
+        <div class="skill-card">
+          <i class="devicon-figma-plain colored" aria-hidden="true"></i>
+          <span>Figma</span>
+        </div>
+      </div>
+    </div>
+  </div>
       
     </div>
   </section>
