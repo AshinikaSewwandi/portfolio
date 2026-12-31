@@ -1181,8 +1181,15 @@ h1, h2, h3, .logo {
   
   <section id="projects" class="container">
     <h2 class="section-title">Projects Showcase</h2>
+    <div class="project-filters" role="tablist" aria-label="Filter projects by category">
+      <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button type="button" class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web Apps</button>
+      <button type="button" class="filter-btn" data-filter="php-mysql" role="tab" aria-selected="false">PHP / MySQL</button>
+      <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI</button>
+    </div>
     <div class="projects-grid">
       <div class="project-card">
+        <div class="project-card" data-category="ai php-mysql">
         <div class="project-img"><i class="fas fa-robot"></i></div>
         <div class="project-info">
           <h3>Virtual AI Assistant</h3>
@@ -1190,14 +1197,17 @@ h1, h2, h3, .logo {
           <div class="project-tags"><span>HTML5</span><span>JavaScript</span><span>php</span><span>CSS</span></div>
            <span class="project-link disabled" aria-disabled="true">Coming Soon</span>
         </div>
+        </div>
       </div>
       <div class="project-card">
+        <div class="project-card" data-category="php-mysql web">
         <div class="project-img"><i class="fas fa-tasks"></i></div>
         <div class="project-info">
           <h3>School Management System</h3>
           <p>A user-friendly School Management System designed to streamline student records, attendance, teacher management, and academic administration efficiently.</p>
           <div class="project-tags"><span>HTML5</span><span>CSS </span><span>php</span><span>JS</span></div>
          <span class="project-link disabled" aria-disabled="true">Coming Soon</span>
+        </div>
         </div>
       </div>
      
@@ -1266,7 +1276,15 @@ h1, h2, h3, .logo {
     </div>
   </div>  
   </footer>
-
+<button
+  type="button"
+  id="backToTop"
+  class="back-to-top"
+  aria-label="Back to top"
+  title="Back to top"
+>
+  <i class="fas fa-arrow-up" aria-hidden="true"></i>
+</button>
   
   <script>
     (function() {
