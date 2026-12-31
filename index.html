@@ -1513,6 +1513,18 @@ h1, h2, h3, .logo {
     sections.forEach((sec) => navObserver.observe(sec));
   }
 })();
+    const backToTop = document.getElementById('backToTop');
+  if (backToTop) {
+    const toggleBtn = () => {
+      backToTop.classList.toggle('is-visible', window.scrollY > 250);
+    };
+    window.addEventListener('scroll', toggleBtn, { passive: true });
+    toggleBtn();
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
   </script>
 </body>
 </html>
