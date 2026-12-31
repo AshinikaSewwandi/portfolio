@@ -1504,7 +1504,7 @@ h1, h2, h3, .logo {
           if (!entry.isIntersecting) return;
           const id = entry.target.getAttribute('id');
           navLinks.forEach((a) => {
-            a.classList.toggle('is-active', a.getAttribute('href') === #${id});
+            a.classList.toggle('is-active', a.getAttribute('href') === '#'+id);
           });
         });
       },
