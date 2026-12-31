@@ -723,6 +723,24 @@
     max-width: 110px !important;
   }
 }
+      .btn-download-cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-download-cv:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.45);
+}
   </style>
 </head>
 <body>
@@ -752,6 +770,14 @@
       <div class="btn-group">
         <a href="#projects" class="btn btn-primary"><i class="fas fa-arrow-down"></i> View Work</a>
         <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Contact</a>
+        <a 
+          href="Ashinika_Sewwandi_CV.pdf"
+          download="Ashinika_Sewwandi_CV.pdf"
+          class="btn-download-cv"
+        >
+  <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+  Download CV
+        </a>
       </div>
     </div>
   </section>
