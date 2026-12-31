@@ -250,7 +250,7 @@
       background: var(--card);
       border-radius: var(--radius);
       padding: 1.5rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0;
       border-left: 4px solid var(--primary);
       transition: var(--transition);
       box-shadow: var(--shadow);
@@ -277,7 +277,25 @@
       color: var(--text-muted);
       font-size: 0.95rem;
     }
+#about .education-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
 
+#about .education-list .edu-item {
+  margin-bottom: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 600px) {
+  #about .education-list {
+    grid-template-columns: 1fr;
+  }
+}
     
     .skills-grid {
       display: grid;
