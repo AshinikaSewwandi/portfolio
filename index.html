@@ -402,7 +402,27 @@
   background: var(--primary, #38bdf8);
   color: #070b14;
 }
-    
+  body.light-theme {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --border: rgba(15, 23, 42, 0.14);
+  --text: #0f172a;
+  --muted: #475569;
+  --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.theme-toggle {
+  margin-left: 0.75rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.35));
+  background: var(--card, rgba(15, 23, 42, 0.85));
+  color: var(--primary, #38bdf8);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}  
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -1063,6 +1083,9 @@ h1, h2, h3, .logo {
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+          <i class="fas fa-sun" aria-hidden="true"></i>
+        </button>
     </nav>
   </header>
 
@@ -1525,6 +1548,31 @@ h1, h2, h3, .logo {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
+    (function () {
+  var toggleBtn = document.getElementById('themeToggle');
+  if (!toggleBtn) return;
+
+  var savedTheme = localStorage.getItem('portfolio-theme');
+  if (savedTheme === 'light') {
+    document.body.classList.add('light-theme');
+  }
+
+  function updateIcon() {
+    var icon = toggleBtn.querySelector('i');
+    if (!icon) return;
+    var isLight = document.body.classList.contains('light-theme');
+    icon.className = isLight ? 'fas fa-moon' : 'fas fa-sun';
+  }
+
+  updateIcon();
+
+  toggleBtn.addEventListener('click', function () {
+    document.body.classList.toggle('light-theme');
+    var isLight = document.body.classList.contains('light-theme');
+    localStorage.setItem('portfolio-theme', isLight ? 'light' : 'dark');
+    updateIcon();
+  });
+})();
   </script>
 </body>
 </html>
