@@ -685,14 +685,21 @@
 }
 
 .profile-avatar {
-  width: 220px;
-  height: 220px;
+  width: 150px;
+  height: 150px;
   max-width: 100%;
   object-fit: cover;
   object-position: center top;
   border-radius: 50%;
   border: 3px solid rgba(147, 197, 253, 0.55);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+      @media (max-width: 600px) {
+  .profile-avatar {
+    width: 115px;
+    height: 115px;
+  }
+}
   </style>
 </head>
 <body>
