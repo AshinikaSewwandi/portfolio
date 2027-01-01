@@ -713,6 +713,10 @@
       }
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  emailjs.init({ publicKey: "GXlccaiuITiab_4gf" });
+</script>
 </head>
 <body>
 
@@ -1218,9 +1222,29 @@ if (messageValue === '') {
         feedback.textContent = 'Sending...';
         feedback.style.color = '';
 
-       form.submit();
+     var templateParams = {
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        message: messageInput.value.trim()
+      };
 
-      });
+      emailjs.send('service_5w9x78d ', 'service_5w9x78d', templateParams)
+        .then(function () {
+          form.reset();
+          clearError(nameGroup);
+          clearError(emailGroup);
+          clearError(messageGroup);
+          feedback.textContent = "Message sent! I'll reply soon.";
+          feedback.style.color = '#86efac';
+        })
+        .catch(function () {
+          feedback.textContent = "Couldn't send message. Please try again.";
+          feedback.style.color = '#ff6b6b';
+        })
+        .finally(function () {
+          if (submitBtn) submitBtn.disabled = false;
+        });
+    });
 
       
       nameInput.addEventListener('input', function () {
