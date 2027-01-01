@@ -24,9 +24,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
 
   <style>
-    /* ===========================
-       RESET + TOKENS
-       =========================== */
+    
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
@@ -82,9 +80,7 @@
     .container { max-width: 1200px; margin: 0 auto; padding: 0 0.5rem; }
     section { padding: 5rem 0; }
 
-    /* ===========================
-       NAVBAR
-       =========================== */
+   
     .navbar {
       display: flex;
       justify-content: space-between;
@@ -148,9 +144,7 @@
     }
     .theme-toggle:hover { border-color: var(--primary); }
 
-    /* ===========================
-       HERO
-       =========================== */
+   
     .hero {
       min-height: 85vh;
       display: flex;
@@ -265,9 +259,7 @@
     }
     .btn-download-cv:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(37, 99, 235, 0.45); }
 
-    /* ===========================
-       ABOUT + EDUCATION
-       =========================== */
+   
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -339,7 +331,7 @@
     }
     .edu-item p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0.3rem; }
 
-    /* timeline */
+   
     .timeline-section { margin-top: 3rem; }
     .timeline-heading {
       font-family: var(--font-mono);
@@ -384,9 +376,7 @@
     .timeline-content h4 { margin: 0 0 0.35rem; font-size: 1rem; }
     .timeline-content p { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
 
-    /* ===========================
-       SKILLS
-       =========================== */
+    
     .skills-categories {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -431,9 +421,7 @@
     .skills-categories .skill-card i { font-size: 2rem; line-height: 1; }
     .skills-categories .skill-card span { font-size: 0.9rem; font-weight: 500; }
 
-    /* ===========================
-       PROJECTS
-       =========================== */
+   
     .project-filters {
       display: flex;
       flex-wrap: wrap;
@@ -528,9 +516,7 @@
     }
     .project-link.disabled { color: var(--text-muted); cursor: default; opacity: 0.7; }
 
-    /* ===========================
-       CONTACT
-       =========================== */
+   
     .contact-container {
       display: grid;
       grid-template-columns: 1fr 1.2fr;
@@ -607,9 +593,7 @@
       display: none;
     }
 
-    /* ===========================
-       FOOTER
-       =========================== */
+   
     footer {
       text-align: center;
       padding: 2rem 0;
@@ -639,9 +623,7 @@
     .footer-links a:hover, .footer-socials a:hover { color: var(--primary); }
     .footer-socials { display: flex; gap: 1rem; font-size: 1.2rem; }
 
-    /* ===========================
-       BACK TO TOP
-       =========================== */
+    
     .back-to-top {
       position: fixed;
       right: 1.25rem; bottom: 1.25rem;
@@ -662,9 +644,7 @@
     .back-to-top.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
     .back-to-top:hover { background: var(--primary); color: #070b14; }
 
-    /* ===========================
-       LIGHT THEME
-       =========================== */
+    
     body.light-theme {
       --bg: #f8fafc;
       --surface: #f1f5f9;
@@ -675,18 +655,14 @@
       --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
     }
 
-    /* ===========================
-       REVEAL ANIMATION
-       =========================== */
+    
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
     }
 
-    /* ===========================
-       RESPONSIVE
-       =========================== */
+   
     @media (max-width: 900px) {
       .about-grid { grid-template-columns: 1fr; gap: 2rem; }
       .contact-container { grid-template-columns: 1fr; padding: 2rem; }
@@ -726,11 +702,20 @@
       .education-list { grid-template-columns: 1fr; }
       .profile-avatar-wrap img.profile-avatar { width: 110px; height: 110px; }
     }
+    section {
+      padding: 3.5rem 0;
+    }
+
+    @media (min-width: 768px) {
+      section {
+        padding: 80px 0;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- ================= NAV ================= -->
+  
   <header class="container">
     <nav class="navbar">
       <div class="logo">&lt;AS/&gt;</div>
@@ -752,7 +737,7 @@
     </nav>
   </header>
 
-  <!-- ================= HERO ================= -->
+  
   <section class="hero" id="home">
     <div class="hero-content">
       <div class="availability-badge" role="status">
@@ -776,12 +761,12 @@
     </div>
   </section>
 
-  <!-- ================= ABOUT ================= -->
+ 
   <section id="about" class="container">
     <h2 class="section-title">About &amp; Education</h2>
 
     <div class="about-grid">
-      <!-- Left: text + photo -->
+     
       <div class="about-left">
         <div class="about-text">
           <p>
@@ -809,7 +794,7 @@
         </div>
       </div>
 
-      <!-- Right: education cards -->
+     
       <div class="education-list">
         <div class="edu-item">
           <h3>Higher National Diploma in Information Technology (HNDIT)</h3>
@@ -830,7 +815,7 @@
       </div>
     </div>
 
-    <!-- Timeline -->
+    
     <div class="timeline-section">
       <h3 class="timeline-heading">Milestones &amp; Credentials</h3>
       <ol class="timeline">
@@ -859,7 +844,7 @@
     </div>
   </section>
 
-  <!-- ================= SKILLS ================= -->
+ 
   <section id="skills" class="container">
     <h2 class="section-title">Technical Skills</h2>
 
@@ -901,7 +886,7 @@
     </div>
   </section>
 
-  <!-- ================= PROJECTS ================= -->
+ 
   <section id="projects" class="container">
     <h2 class="section-title">Projects Showcase</h2>
 
@@ -941,7 +926,7 @@
     </div>
   </section>
 
-  <!-- ================= CONTACT ================= -->
+  
   <section id="contact" class="container">
     <h2 class="section-title">Let's Connect</h2>
 
@@ -995,7 +980,7 @@
     </div>
   </section>
 
-  <!-- ================= FOOTER ================= -->
+  
   <footer class="container">
     <div class="footer-content">
       <p>&copy; 2026 Ashinika Sewwandi. All rights reserved.</p>
@@ -1016,15 +1001,15 @@
     </div>
   </footer>
 
-  <!-- ================= BACK TO TOP ================= -->
+  
   <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top" title="Back to top">
     <i class="fas fa-arrow-up" aria-hidden="true"></i>
   </button>
 
-  <!-- ================= SCRIPTS ================= -->
+  
   <script>
     (function () {
-      /* ---------- MOBILE MENU ---------- */
+     
       var menuToggle = document.getElementById('menuToggle');
       var navLinks = document.getElementById('navLinks');
 
@@ -1042,7 +1027,7 @@
         });
       }
 
-      /* ---------- PROJECT FILTER ---------- */
+      
       var filterButtons = document.querySelectorAll('.filter-btn');
       var projectCards = document.querySelectorAll('.project-card');
 
@@ -1068,7 +1053,7 @@
         });
       });
 
-      /* ---------- BACK TO TOP ---------- */
+     
       var backToTop = document.getElementById('backToTop');
       if (backToTop) {
         var toggleBtn = function () {
@@ -1082,7 +1067,7 @@
         });
       }
 
-      /* ---------- THEME TOGGLE ---------- */
+      
       var toggleBtn = document.getElementById('themeToggle');
       if (toggleBtn) {
         var savedTheme = localStorage.getItem('portfolio-theme');
@@ -1104,7 +1089,7 @@
         });
       }
 
-      /* ---------- SCROLL REVEAL + ACTIVE NAV ---------- */
+     
       var revealTargets = document.querySelectorAll(
         '.edu-item, .skill-card, .project-card, .timeline-item, .contact-container'
       );
@@ -1146,7 +1131,7 @@
       }
     })();
 
-    /* ---------- CONTACT FORM VALIDATION ---------- */
+    
     (function () {
       var form = document.getElementById('contactForm');
       if (!form) return;
@@ -1246,7 +1231,7 @@
         }
       });
 
-      // Clear errors while typing
+      
       nameInput.addEventListener('input', function () {
         if (nameInput.value.trim() !== '') clearError(nameGroup);
       });
