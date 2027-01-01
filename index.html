@@ -450,6 +450,7 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
+      
     }
 
     .project-card:hover {
@@ -509,6 +510,8 @@
       font-weight: 500;
       transition: var(--transition);
       font-size: 0.95rem;
+      margin-top: auto;
+      align-self: flex-start;
     }
 
     .project-link i {
@@ -519,7 +522,11 @@
     .project-link:hover i {
       transform: translateX(4px);
     }
-
+.project-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
    
     .contact-container {
       display: grid;
