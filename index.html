@@ -1218,35 +1218,8 @@ if (messageValue === '') {
         feedback.textContent = 'Sending...';
         feedback.style.color = '';
 
-        try {
-          var payload = new URLSearchParams(formData);
+       form.submit();
 
-      var res = await fetch('https://formsubmit.co/ajax/ddashinikasewwandi@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-          'Accept': 'application/json'
-        },
-        body: payload.toString()
-      });
-
-          if (res.ok) {
-            form.reset();
-            clearError(nameGroup);
-            clearError(emailGroup);
-            clearError(messageGroup);
-            feedback.textContent = "Message sent! I'll reply soon.";
-            feedback.style.color = '#86efac';
-          } else {
-            feedback.textContent = "Couldn't send message. Please try again.";
-            feedback.style.color = '#ff6b6b';
-          }
-        } catch (err) {
-          feedback.textContent = 'Network error. Check your connection and retry.';
-          feedback.style.color = '#ff6b6b';
-        } finally {
-          if (submitBtn) submitBtn.disabled = false;
-        }
       });
 
       
