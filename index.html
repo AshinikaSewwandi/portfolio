@@ -957,19 +957,19 @@
       <form class="contact-form" id="contactForm" action="https://formspree.io/f/xljnvzzk" method="POST" novalidate>
         <div class="form-group" id="nameGroup">
           <label for="name">Full name</label>
-          <input type="text" id="name" name="name" placeholder="Your name" />
+          <input type="text" id="name" name="name" placeholder="Your name" aria-describedby="nameError" />
           <div class="error-message" id="nameError">Please enter your name.</div>
         </div>
 
         <div class="form-group" id="emailGroup">
           <label for="email">Email address</label>
-          <input type="email" id="email" name="email" placeholder="you@example.com" />
+          <input type="email" id="email" name="email" placeholder="you@example.com" aria-describedby="emailError" />
           <div class="error-message" id="emailError">Please enter a valid email.</div>
         </div>
 
         <div class="form-group" id="messageGroup">
           <label for="message">Message</label>
-          <textarea id="message" name="message" rows="4" placeholder="Tell me about your project..."></textarea>
+          <textarea id="message" name="message" rows="4" placeholder="Tell me about your project..." aria-describedby="messageError"></textarea>
           <div class="error-message" id="messageError">Message cannot be empty.</div>
         </div>
 
@@ -1164,38 +1164,47 @@
         feedback.style.display = 'none';
         var isValid = true;
 
-        var nameValue = nameInput.value.trim();
-        if (nameValue === '') {
-          setError(nameGroup, nameError, 'Please enter your name.');
-          isValid = false;
-        } else if (nameValue.length < 2) {
-          setError(nameGroup, nameError, 'Name must be at least 2 characters.');
-          isValid = false;
-        } else {
-          clearError(nameGroup);
-        }
+       var nameValue = nameInput.value.trim();
+if (nameValue === '') {
+  setError(nameGroup, nameError, 'Please enter your name.');
+  nameInput.setAttribute('aria-invalid', 'true');
+  isValid = false;
+} else if (nameValue.length < 2) {
+  setError(nameGroup, nameError, 'Name must be at least 2 characters.');
+  nameInput.setAttribute('aria-invalid', 'true');
+  isValid = false;
+} else {
+  clearError(nameGroup);
+  nameInput.setAttribute('aria-invalid', 'false');
+}
 
-        var emailValue = emailInput.value.trim();
-        if (emailValue === '') {
-          setError(emailGroup, emailError, 'Please enter your email.');
-          isValid = false;
-        } else if (!isValidEmail(emailValue)) {
-          setError(emailGroup, emailError, 'Please enter a valid email address.');
-          isValid = false;
-        } else {
-          clearError(emailGroup);
-        }
+       var emailValue = emailInput.value.trim();
+if (emailValue === '') {
+  setError(emailGroup, emailError, 'Please enter your email.');
+  emailInput.setAttribute('aria-invalid', 'true');
+  isValid = false;
+} else if (!isValidEmail(emailValue)) {
+  setError(emailGroup, emailError, 'Please enter a valid email address.');
+  emailInput.setAttribute('aria-invalid', 'true');
+  isValid = false;
+} else {
+  clearError(emailGroup);
+  emailInput.setAttribute('aria-invalid', 'false');
+}
 
         var messageValue = messageInput.value.trim();
-        if (messageValue === '') {
-          setError(messageGroup, messageError, 'Message cannot be empty.');
-          isValid = false;
-        } else if (messageValue.length < 10) {
-          setError(messageGroup, messageError, 'Message must be at least 10 characters.');
-          isValid = false;
-        } else {
-          clearError(messageGroup);
-        }
+if (messageValue === '') {
+  setError(messageGroup, messageError, 'Message cannot be empty.');
+  messageInput.setAttribute('aria-invalid', 'true');
+  isValid = false;
+} else if (messageValue.length < 10) {
+  setError(messageGroup, messageError, 'Message must be at least 10 characters.');
+  messageInput.setAttribute('aria-invalid', 'true');
+  isValid = false;
+} else {
+  clearError(messageGroup);
+  messageInput.setAttribute('aria-invalid', 'false');
+}
 
         if (!isValid) return;
 
